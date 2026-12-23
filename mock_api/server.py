@@ -1,16 +1,15 @@
-"""A small local booking API for learning API testing.
+r"""A small local booking API for learning API testing.
 
 Run:
     D:\qa-portfolio\.venv\Scripts\python.exe D:\qa-portfolio\mock_api\server.py
 
-Swagger UI:
-    http://127.0.0.1:8000/docs
 """
 
 from __future__ import annotations
 
 import json
 import re
+import base64
 from copy import deepcopy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -94,6 +93,15 @@ class ApiHandler(BaseHTTPRequestHandler):
 
         if path == "/health":
             self._send_json(200, {"status": "ok"})
+            return
+
+        if path == "/basic-auth":
+            auth = self.headers.get("Authorization", "")
+            expected = "Basic " + base64.b64encode(b"postman:password").decode("ascii")
+            if auth == expected:
+                self._send_json(200, {"authenticated": True})
+            else:
+                self._send_json(401, {"authenticated": False})
             return
 
         if path == "/bookings":
