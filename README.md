@@ -2,7 +2,7 @@
 
 软件测试 / 自动化测试个人项目。
 
-> 当前状态：环境已就绪，Day 1 开始编写测试文档和用例。
+> 当前状态：Day 3 已完成，接口自动化测试 10 条通过。
 
 ## 技术栈
 
@@ -41,6 +41,24 @@ D:\qa-portfolio\.venv\Scripts\python.exe
 D:\Tools\Git\cmd\git.exe
 ```
 
+## 接口自动化测试（Day 3）
+
+测试代码位于 `api_tests/`：
+
+- `test_health.py`：健康检查、登录成功、登录失败；
+- `test_bookings.py`：查询、创建、PUT、PATCH、DELETE、不存在 ID 的 404；
+- `conftest.py`：`auth_headers`、`booking_payload`、`created_booking` fixture，创建的数据会自动清理。
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m api -q
+```
+
+当前结果：`10 passed`。
+
+运行证据：`docs/images/day3-pytest-10-passed.png`
+
 ## 目录
 
 ```text
@@ -59,8 +77,8 @@ reports/     测试报告
 - [x] 安装 Python、Git、VS Code、Postman
 - [x] 创建虚拟环境并安装测试依赖
 - [x] 安装 Playwright Chromium
-- [ ] 测试基础与用例设计
-- [ ] 接口自动化
+- [x] 测试基础与用例设计
+- [x] 接口自动化
 - [ ] UI 自动化
 - [ ] CI 与项目文档
 - [ ] 简历与投递
