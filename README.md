@@ -2,7 +2,7 @@
 
 软件测试 / 自动化测试个人项目。
 
-> 当前状态：Day 3 已完成，接口自动化测试 10 条通过。
+> 当前状态：Day 4 已完成，接口自动化 10 条 + UI 自动化 4 条通过。
 
 ## 技术栈
 
@@ -59,6 +59,23 @@ D:\Tools\Git\cmd\git.exe
 
 运行证据：`docs/images/day3-pytest-10-passed.png`
 
+## UI 自动化测试（Day 4）
+
+测试代码位于 `ui_tests/`，页面对象位于 `pages/`：
+
+- `ui_tests/test_login.py`：打开 SauceDemo、登录成功、错误密码、锁定用户；
+- `pages/login_page.py`：登录页 POM，封装元素定位和登录操作。
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -m ui -q
+```
+
+当前结果：`4 passed, 10 deselected`。
+
+运行证据：`docs/images/day4-pytest-4-passed.png`
+
 ## 目录
 
 ```text
@@ -79,6 +96,6 @@ reports/     测试报告
 - [x] 安装 Playwright Chromium
 - [x] 测试基础与用例设计
 - [x] 接口自动化
-- [ ] UI 自动化
+- [x] UI 自动化
 - [ ] CI 与项目文档
 - [ ] 简历与投递
